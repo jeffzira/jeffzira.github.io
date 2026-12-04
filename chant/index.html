@@ -7,6 +7,8 @@
 	}
 	.settingRow { padding: 10px;}
 	.settings { color: #999;  }
+	#picker { padding-top: 40px; }
+	#picker p { cursor: pointer; }
 	#buttonDiv {
 		/*position: absolute;
 	  bottom: 10%;*/
@@ -127,6 +129,7 @@
 		<button id=submitSettings>Done</button>
 	</div>
 	<div id=mainWindow>
+		<div id=picker style="display:none;"></div>
 		<p id=fill></p>
 	</div>
 	<div id=buttonDiv>
@@ -191,29 +194,49 @@
 
 
 
-			function getRandomChant()
+			// hide a chant only if every settings-controlled language it has is turned off.
+			// Chants with no such language (e.g. sanskrit) always show.
+			function getAllowedChants()
 			{
-				var loops = 0;
-				while(loops++ < 100 ){
-					var rand = Math.floor(Math.random()*Directory.length);
-					var settings = getSettingsFromCookie();
-					for(var type in settings)
-					{
-						if(!settings[type]) continue;
-						if(Directory[rand].types.indexOf(CHANTTYPE[type]) != -1){
-							//console.log(type,CHANTTYPE[type],Directory[rand].types);
-							return Directory[rand];
-						}
-					}
-				}
-				return Directory[0];
+				var settings = getSettingsFromCookie();
+				var allowed = _.filter(Directory, function(chant) {
+					var has = function(type) { return chant.types.indexOf(CHANTTYPE[type]) != -1; };
+					var languages = _.filter(_.keys(settings), has);
+					return languages.length == 0 || _.some(languages, function(type) { return settings[type]; });
+				});
+				return allowed.length ? allowed : Directory;
 			}
 
-			//pick a random chant, or use the one that was passed
+			// look up by id, not array position (ids can have gaps)
+			function findChantById(id)
+			{
+				return _.findWhere(Directory, {id: parseInt(id, 10)});
+			}
+
+			// start screen: plain list of chants. Tapping one loads ?chantId=N
+			function showPicker()
+			{
+				var $picker = $("#picker");
+				var allowed = getAllowedChants();
+				$picker.append($("<p>").addClass("settings").text("random").click(function(){
+					reloadPage(allowed[Math.floor(Math.random()*allowed.length)].id);
+				}));
+				_.each(allowed, function(chant) {
+					$picker.append($("<p>").text(chant.title).click(function(){
+						reloadPage(chant.id);
+					}));
+				});
+				$picker.append("<br>");
+				$picker.append($("<p>").addClass("settings").text("Settings").click(function(){
+					window.location = "?settings=1";
+				}));
+				$picker.show();
+			}
+
 			// inherited from directory.js
+			var selectedChant = findChantById(getParameterByName("chantId"));
+			if(!selectedChant) { showPicker(); return; }
 			$("#currentWordButton").show();
-			var passedChantId = getParameterByName("chantId");
-			var selectedChant = passedChantId ? Directory[passedChantId-1]: getRandomChant();
 
 			$.get("texts/"+selectedChant.id +".txt",function(data){
 				// INIT DATA

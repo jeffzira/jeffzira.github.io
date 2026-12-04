@@ -63,4 +63,14 @@ var Directory = [
     types:[CHANTTYPE.chinese,CHANTTYPE.mantra],
     title:"namo, fundamental teacher"
   },*/
+  {
+    id:12,
+    types:[CHANTTYPE.pali,CHANTTYPE.english,CHANTTYPE.metta],
+    title:"Karaniya Metta Sutta"
+  },
+  {
+    id:13,
+    types:[CHANTTYPE.pali,CHANTTYPE.english,CHANTTYPE.metta],
+    title:"Sharing metta (Aham avero homi)"
+  },
 ];
