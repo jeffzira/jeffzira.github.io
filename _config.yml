@@ -1,0 +1,10 @@
+# GitHub Pages (Jekyll) config. Only used to keep Claude docs out of the published site.
+exclude:
+  - CLAUDE.md
+  - "*/CLAUDE.md"
+  - birthday/CLAUDE.md
+  - breathe/CLAUDE.md
+  - chant/CLAUDE.md
+  - chant-karaoke-generator/CLAUDE.md
+  - dissolve/CLAUDE.md
+  - stream/CLAUDE.md

@@ -18,7 +18,7 @@ Each folder has its own `CLAUDE.md` with project-specific details.
 - **No build step, no package manager, no tests.** Plain HTML + vanilla JS/jQuery, loaded with `<script>` tags. Do not add bundlers, npm, or frameworks unless asked.
 - **Run locally** with a static server from the repo root (needed because some projects `fetch`/`$.get` local files, which fails over `file://`):
   `python3 -m http.server 8000`, then open `http://localhost:8000/<folder>/`.
-- **Deploy** = push to `master`. Paths must stay **relative** (pages live in subfolders; don't add `<base>` tags or root-absolute `/` paths).
+- **Deploy** = push to `master` (GitHub Pages runs Jekyll; `_config.yml` excludes the `CLAUDE.md` files from the published site, so add new projects' `CLAUDE.md` there). Paths must stay **relative** (pages live in subfolders; don't add `<base>` tags or root-absolute `/` paths).
 - Projects are independent. Don't share code between them, except that `breathe/` loads `../chant/js.cookie.js`. Moving or renaming that file breaks breathe.
 
 ## Conventions
